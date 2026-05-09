@@ -1,0 +1,106 @@
+{
+  "NTD_LSTM": {
+    "rmse": 8.559,
+    "mae": 5.893,
+    "r2": 0.9006,
+    "params": 15201,
+    "best_epoch": 0,
+    "train_time": 0
+  },
+  "TD_LSTM": {
+    "rmse": 8.6354,
+    "mae": 5.9462,
+    "r2": 0.8988,
+    "params": 11521,
+    "best_epoch": 73,
+    "train_time": 1006.0
+  },
+  "ATTAIN": {
+    "rmse": 8.7835,
+    "mae": 6.043,
+    "r2": 0.8953,
+    "params": 10977,
+    "best_epoch": 19,
+    "train_time": 309.5
+  },
+  "T_LSTM": {
+    "rmse": 8.5885,
+    "mae": 5.908,
+    "r2": 0.8999,
+    "params": 9825,
+    "best_epoch": 94,
+    "train_time": 767.9
+  },
+  "SeFT": {
+    "rmse": 8.709,
+    "mae": 6.068,
+    "r2": 0.897,
+    "params": 25570,
+    "best_epoch": 48,
+    "train_time": 535.6
+  },
+  "mTAN": {
+    "rmse": 8.7816,
+    "mae": 6.0702,
+    "r2": 0.8953,
+    "params": 28825,
+    "best_epoch": 53,
+    "train_time": 745.0
+  },
+  "GRU_D": {
+    "rmse": 8.6243,
+    "mae": 5.9495,
+    "r2": 0.899,
+    "params": 9031,
+    "best_epoch": 79,
+    "train_time": 1175.4
+  },
+  "DATA_GRU": {
+    "rmse": 8.8544,
+    "mae": 6.1168,
+    "r2": 0.8936,
+    "params": 20723,
+    "best_epoch": 4,
+    "train_time": 281.5
+  },
+  "Deep_kidney": {
+    "rmse": 10.1348,
+    "mae": 7.2167,
+    "r2": 0.8606,
+    "params": 18641,
+    "best_epoch": 2,
+    "train_time": 166.0
+  },
+  "Informer": {
+    "rmse": 8.8947,
+    "mae": 6.2486,
+    "r2": 0.8926,
+    "params": 57745,
+    "best_epoch": 30,
+    "train_time": 440.9
+  },
+  "LSTM": {
+    "rmse": 8.6609,
+    "mae": 5.9491,
+    "r2": 0.8982,
+    "params": 11617,
+    "best_epoch": 45,
+    "train_time": 761.4
+  },
+  "GRU": {
+    "rmse": 8.6066,
+    "mae": 5.914,
+    "r2": 0.8994,
+    "params": 9121,
+    "best_epoch": 58,
+    "train_time": 802.0
+  },
+  "TFT": {
+    "rmse": 8.6342,
+    "mae": 5.9295,
+    "r2": 0.8988,
+    "params": 41201,
+    "best_epoch": 86,
+    "train_time": 776.8
+  }
+}
