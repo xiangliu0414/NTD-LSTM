@@ -1,21 +1,8 @@
-# NTD-LSTM: Nonlinear Time-Decay LSTM for eGFR Trajectory Prediction After Kidney Transplantation
+# NTD-LSTM
 
-This repository contains the source code and experimental results for the paper:
+Source code for the paper: **A nonlinear time-decay LSTM model for eGFR trajectory prediction after kidney transplantation: a retrospective dual-cohort study**
 
-> **A nonlinear time-decay LSTM model for eGFR trajectory prediction after kidney transplantation: a retrospective dual-cohort study**
->
-> Liu Xiang, Yaoshuang Zou, Feng Zhu, Xuejia Zheng, Junhong Liu, Zimeng Liu, Feilong Xu, Baoyao Wang*, Jie Song*, Yong Dai*
-
-## Overview
-
-NTD-LSTM augments the standard LSTM cell with a **time-decay gate** driven by a **logarithmic time transformation**, achieving power-law-modulated temporal memory control with minimal structural modification (96 additional parameters, 0.6% overhead). The model is designed for predicting post-kidney transplant estimated glomerular filtration rate (eGFR) trajectories from irregularly sampled clinical data.
-
-### Key Results
-
-| Dataset | R² | RMSE | MAE |
-|---------|-----|------|-----|
-| KT-924 (Development) | 0.9296 | 6.689 | 4.703 |
-| MIMIC-KT (External Validation) | 0.9006 | 8.380 | 5.506 |
+NTD-LSTM augments the standard LSTM with a logarithmic time-decay gate for predicting post-kidney transplant eGFR trajectories from irregularly sampled clinical data.
 
 ## Repository Structure
 
@@ -60,79 +47,8 @@ pip install -r requirements.txt
 
 ## Data Availability
 
-- **KT-924** (Private): Single-center kidney transplant cohort from the 924th Hospital of the PLA Joint Logistics Support Force. Due to patient privacy and institutional data sharing policies, this dataset is not publicly available. Researchers interested in accessing this dataset may submit a request by emailing the corresponding author (Baoyao Wang: 572920410@qq.com), subject to institutional approval and a data use agreement.
-- **MIMIC-KT** (Public): Derived from the publicly available MIMIC-IV database (version 3.1), accessible via PhysioNet: [https://physionet.org/content/mimiciv/](https://physionet.org/content/mimiciv/). Access requires completion of a credentialed data use agreement. The cohort extraction and preprocessing script is provided in `data_processing/process_mimic_kt.py`.
-
-## Usage
-
-### 1. Data Preprocessing
-
-```bash
-# For KT-924 private dataset
-python data_processing/preprocess_data.py
-python data_processing/split_dataset.py
-
-# For MIMIC-KT public dataset (requires MIMIC-IV access)
-python data_processing/process_mimic_kt.py
-```
-
-### 2. Model Training and Evaluation
-
-```bash
-# Train and evaluate NTD-LSTM on KT-924
-python utils/baseline_model.py
-
-# External validation on MIMIC-KT
-python experiments/run_mimic_experiments.py
-```
-
-### 3. Statistical Testing (20 Independent Runs)
-
-```bash
-python experiments/statistical_test_3models.py
-```
-
-### 4. Clinical Safety Analysis
-
-```bash
-python experiments/clinical_experiments.py
-```
-
-### 5. Interpretability Analysis
-
-```bash
-# Decay function, gate dynamics, time interval sensitivity
-python experiments/interpretability_analysis.py
-
-# SHAP-based feature attribution
-python experiments/shap_analysis.py
-```
-
-### 6. Robustness Analysis
-
-```bash
-# Cell architecture ablation (Table 7)
-python experiments/lstm_cell_variants.py
-
-# Hyperparameter sensitivity (Table 8)
-python experiments/ntd_hyperparam_search.py
-```
-
-## Core Innovation
-
-The key modification is a single line change in the decay gate computation:
-
-```python
-# TD-LSTM (linear decay):
-decay = torch.sigmoid(self.W_d(delta_t))
-
-# NTD-LSTM (nonlinear decay, inspired by the Power Law of Forgetting):
-decay = torch.sigmoid(self.W_d(torch.log1p(delta_t)))
-```
-
-This logarithmic transformation provides:
-- **Sublinear sensitivity**: heightened responsiveness to short-interval differences (clinically critical early post-transplant) with diminishing sensitivity for long intervals (stable follow-up)
-- **Heterogeneous temporal representations**: 79.2% of hidden dimensions learn memory-preserving behavior while 20.8% exhibit classical power-law forgetting
+- **KT-924** (Private): Not publicly available due to patient privacy. Access requests may be submitted by emailing the corresponding author (Yong Dai: daiyong22@aust.edu.cn).
+- **MIMIC-KT** (Public): Derived from [MIMIC-IV v3.1](https://physionet.org/content/mimiciv/) under a credentialed data use agreement. The extraction script is provided in `data_processing/process_mimic_kt.py`.
 
 ## Citation
 
