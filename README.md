@@ -80,8 +80,8 @@ pip install -r requirements.txt
 
 ## Data Availability
 
-- **KT-924**: Single-center kidney transplant cohort (924th Hospital of the PLA Joint Logistics Support Force). Due to patient privacy, access requires institutional approval. Contact the corresponding author.
-- **MIMIC-KT**: Derived from MIMIC-IV v3.1 ([PhysioNet](https://physionet.org/content/mimiciv/)) under a credentialed data use agreement. The extraction script is provided in `data_processing/process_mimic_kt.py`.
+- **KT-924** (Private): Single-center kidney transplant cohort from the 924th Hospital of the PLA Joint Logistics Support Force. Due to patient privacy and institutional data sharing policies, this dataset is not publicly available. Researchers interested in accessing this dataset may submit a request by emailing the corresponding author (Baoyao Wang: 572920410@qq.com), subject to institutional approval and a data use agreement.
+- **MIMIC-KT** (Public): Derived from the publicly available MIMIC-IV database (version 3.1), accessible via PhysioNet: [https://physionet.org/content/mimiciv/](https://physionet.org/content/mimiciv/). Access requires completion of a credentialed data use agreement. The cohort extraction and preprocessing script is provided in `data_processing/process_mimic_kt.py`.
 
 ## Usage
 
