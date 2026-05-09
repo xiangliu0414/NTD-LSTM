@@ -20,20 +20,8 @@ NTD-LSTM augments the standard LSTM cell with a **time-decay gate** driven by a 
 ## Repository Structure
 
 ```
-├── models/                    # Model implementations (13 methods)
-│   ├── NTD_LSTM.py           # Proposed model
-│   ├── TD_LSTM.py            # Time-Decay LSTM (linear decay)
-│   ├── T_LSTM.py             # T-LSTM (Baytas et al., 2017)
-│   ├── LSTM.py               # Standard LSTM
-│   ├── GRU.py                # Standard GRU
-│   ├── GRU_D.py              # GRU-D (Che et al., 2018)
-│   ├── Deep_kidney.py        # Deep-kidney (Saif et al., 2024)
-│   ├── mTAN.py               # Multi-Time Attention Network
-│   ├── SeFT.py               # Set Functions for Time Series
-│   ├── ATTAIN.py             # ATTAIN (Zhang et al., 2019)
-│   ├── DATA_GRU.py           # DATA-GRU (Tan et al., 2020)
-│   ├── TFT.py                # Temporal Fusion Transformer
-│   └── Informer.py           # Informer
+├── models/
+│   └── NTD_LSTM.py           # Proposed NTD-LSTM model
 ├── utils/
 │   ├── data_utils.py         # Data loading and preprocessing utilities
 │   └── baseline_model.py     # Training and evaluation framework
@@ -50,14 +38,6 @@ NTD-LSTM augments the standard LSTM cell with a **time-decay gate** driven by a 
 │   ├── preprocess_data.py    # KT-924 data preprocessing
 │   ├── split_dataset.py      # Patient-level train/val/test split
 │   └── process_mimic_kt.py   # MIMIC-KT cohort extraction and processing
-├── results/                   # Experimental results
-│   ├── NTD_LSTM_20runs_per_run.csv
-│   ├── NTD_LSTM_20runs_summary.txt
-│   ├── TD_LSTM_20runs_per_run.csv
-│   ├── TD_LSTM_20runs_summary.txt
-│   ├── T_LSTM_20runs_per_run.csv
-│   ├── T_LSTM_20runs_summary.txt
-│   └── mimic_kt_all_results.json
 ├── README.md
 ├── requirements.txt
 └── .gitignore
@@ -99,7 +79,7 @@ python data_processing/process_mimic_kt.py
 ### 2. Model Training and Evaluation
 
 ```bash
-# Train and evaluate all 13 models on KT-924
+# Train and evaluate NTD-LSTM on KT-924
 python utils/baseline_model.py
 
 # External validation on MIMIC-KT
